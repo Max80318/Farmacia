@@ -1,0 +1,438 @@
+// ==========================================
+// FARMACIA PARAMAX - ESTILOS PRINCIPALES
+// ==========================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'sass:color';   // Necesario para color.adjust()
+
+// ==========================================
+// RESETEO BÁSICO
+// ==========================================
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-main;
+  background-color: $theme1-bg;
+  color: $theme1-text;
+  transition: background-color 0.4s, color 0.4s;
+  line-height: 1.6;
+}
+
+// ==========================================
+// TEMAS DE COLOR (3 variantes)
+// ==========================================
+body.theme-2 {
+  background-color: $theme2-bg;
+  color: $theme2-text;
+}
+body.theme-3 {
+  background-color: $theme3-bg;
+  color: $theme3-text;
+}
+
+// ==========================================
+// CABECERA (HEADER) CON ANIMACIÓN
+// ==========================================
+header {
+  background-color: $color-header;
+  color: $color-header-text;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  animation: slideDown 0.6s ease-out;
+
+  // Logotipo y nombre de la farmacia
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    i {
+      font-size: 2rem;
+      // Reemplazo de lighten por color.adjust (sin warning)
+      color: color.adjust($color-header, $lightness: 30%);
+    }
+    h1 {
+      font-family: $font-headings;
+      font-size: 1.8rem;
+    }
+  }
+
+  // Navegación principal
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    a {
+      color: $color-header-text;
+      text-decoration: none;
+      font-weight: 500;
+      transition: $transition;
+      &:hover { text-decoration: underline; }
+    }
+    // Botón para cambiar de tema
+    .theme-selector {
+      @include button-style($color-header-text, $color-header);
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.historia-card {
+  @include card-style(white);
+  padding: 3rem 2rem;
+  margin: 2rem auto 4rem;
+  max-width: 600px; 
+  width: 75%;
+  text-align: center;
+
+  h2 {
+    font-size: 2.4rem;
+    color: $theme1-primary;
+    margin-bottom: 1.5rem;
+    font-family: $font-headings;
+    
+    // Cambios de color según el tema activo
+    body.theme-2 & { color: $theme2-primary; }
+    body.theme-3 & { color: $theme3-primary; }
+  }
+  
+  p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    color: $theme1-text;
+    
+    body.theme-2 & { color: $theme2-text; }
+    body.theme-3 & { color: $theme3-text; }
+    
+    &:last-child { margin-bottom: 0; } // Quita el margen al último párrafo
+  }
+
+  // Ajuste de fondo de la tarjeta para los Temas 2 y 3
+  body.theme-2 & {
+    background: color.adjust($theme2-bg, $lightness: 5%);
+  }
+  body.theme-3 & {
+    background: color.adjust($theme3-bg, $lightness: -5%);
+  }
+}
+
+  // Cuadrícula de Misión y Visión
+  .mv-grid {
+    display: grid;
+    // Esto hace que las tarjetas sean responsivas automáticamente
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .info-card {
+    @include card-style(white);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    // Un círculo decorativo de fondo para el ícono
+    .icon-wrapper {
+      background-color: rgba(#0d6efd, 0.1); // Usa azul claro por defecto
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      @include flex-center;
+      margin-bottom: 1.5rem;
+
+      i {
+        font-size: 2.5rem;
+        color: $theme1-primary;
+      }
+    }
+    
+    h3 {
+      font-family: $font-headings;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    
+    p { line-height: 1.5; }
+
+    // Adaptación a los Temas 2 y 3
+    body.theme-2 & {
+      background: color.adjust($theme2-bg, $lightness: 5%);
+      .icon-wrapper { background-color: rgba(#ff7043, 0.1); }
+      .icon-wrapper i, h3 { color: $theme2-primary; }
+    }
+    body.theme-3 & {
+      background: color.adjust($theme3-bg, $lightness: -5%);
+      .icon-wrapper { background-color: rgba(#2e7d32, 0.1); }
+      .icon-wrapper i, h3 { color: $theme3-primary; }
+    }
+  }
+
+// Animación de entrada del header
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ==========================================
+// CONTENIDO PRINCIPAL
+// ==========================================
+main {
+  min-height: 70vh;
+  padding: 2rem;
+}
+
+// ==========================================
+// CARRUSEL DE IMÁGENES (TIENDAS)
+// ==========================================
+.carousel {
+  width: 100%;
+  max-width: 900px;
+  margin: 1rem auto 2rem;
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+
+  // Contenedor de las diapositivas
+  &__slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    img {
+      width: 100%;
+      min-width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+    }
+  }
+
+  // Botones de navegación del carrusel
+  &__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 2rem;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: 0.3s;
+    &:hover { background: rgba(0,0,0,0.8); }
+    &--prev { left: 10px; }
+    &--next { right: 10px; }
+  }
+}
+
+// ==========================================
+// TARJETAS DE PRODUCTOS
+// ==========================================
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.product-card {
+  @include card-style(white);
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  &__body {
+    padding: 1.2rem;
+    h3 {
+      font-family: $font-headings;
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      color: $theme1-primary;
+      font-weight: bold;
+      font-size: 1.3rem;
+      margin: 0.5rem 0;
+    }
+    button {
+      @include button-style($theme1-primary);
+      width: 100%;
+    }
+  }
+}
+
+// Ajustes de colores para el tema 2
+body.theme-2 .product-card {
+  // Reemplazo de lighten por color.adjust
+  background: color.adjust($theme2-bg, $lightness: 5%);
+  .price { color: $theme2-primary; }
+  button { @include button-style($theme2-primary); }
+}
+
+// Ajustes de colores para el tema 3
+body.theme-3 .product-card {
+  background: color.adjust($theme3-bg, $lightness: 5%);
+  .price { color: $theme3-primary; }
+  button { @include button-style($theme3-primary); }
+}
+
+// ==========================================
+// MODAL (DETALLES Y COMPRA)
+// ==========================================
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  animation: fadeIn 0.3s;
+
+  // Estado visible: Aquí movemos el mixin
+  &.active { 
+    @include flex-center; // Aplica display: flex y lo centra SOLO cuando está activo
+  }
+
+  // Contenedor del contenido del modal
+  &-content {
+    background: white;
+    border-radius: $border-radius;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    animation: scaleUp 0.4s;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    // Fondo y texto en tema 2
+    body.theme-2 & {
+      background: color.adjust($theme2-bg, $lightness: 10%);
+      color: $theme2-text;
+    }
+    // Fondo y texto en tema 3
+    body.theme-3 & {
+      background: color.adjust($theme3-bg, $lightness: -5%); // Ya corregido
+      color: $theme3-text;
+    }
+  }
+
+  // ... (El resto de estilos de -close, img, .form-group, etc., se quedan exactamente igual)
+
+  // Botón de cierre
+  &-close {
+    position: absolute;
+    right: 1rem; top: 0.5rem;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: 0.3s;
+    &:hover { transform: rotate(90deg); }
+  }
+
+  // Imagen del producto en el modal
+  img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+  }
+
+  // Campos del formulario de compra
+  .form-group {
+    margin-bottom: 1rem;
+    label { display: block; margin-bottom: 0.3rem; font-weight: 500; }
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+  }
+
+  // Total a pagar
+  .total {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 1rem 0;
+    text-align: center;
+  }
+
+  // Botón de confirmar compra
+  .btn-comprar {
+    @include button-style(#2e7d32);
+    width: 100%;
+    margin-top: 1rem;
+  }
+}
+
+// Animación de aparición del modal
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+// ==========================================
+// SECCIÓN DE MAPA Y VIDEO (SOLO EN INDEX)
+// ==========================================
+.map-video {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem 0;
+  // En tablet se apilan verticalmente
+  @include respond(tablet) { flex-direction: column; }
+
+  .map, .video {
+    flex: 1;
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 12px;
+    }
+  }
+}
+
+// ==========================================
+// PIE DE PÁGINA (FOOTER)
+// ==========================================
+footer {
+  background: #0d2b4e;
+  color: #ccc;
+  text-align: center;
+  padding: 1.2rem;
+  margin-top: auto;
+}
+
+// ==========================================
+// MEDIA QUERIES (DISEÑO RESPONSIVO)
+// ==========================================
+
+// Tablet (hasta 900px)
+@include respond(tablet) {
+  header { flex-direction: column; gap: 1rem; }
+  .products { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+
+@include respond(phone) {
+  .carousel img { max-height: 250px; }
+  .modal-content { padding: 1rem; }
+}

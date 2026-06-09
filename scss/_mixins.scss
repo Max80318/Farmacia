@@ -1,0 +1,45 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin button-style($bg, $text: #fff) {
+  background-color: $bg;
+  color: $text;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: $transition;
+  &:hover {
+    background-color: color.adjust($bg, $lightness: -10%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+}
+
+@mixin card-style($bg) {
+  background: $bg;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+}
+
+@mixin respond($breakpoint) {
+  @if $breakpoint == phone {
+    @media (max-width: 600px) { @content; }
+  }
+  @else if $breakpoint == tablet {
+    @media (max-width: 900px) { @content; }
+  }
+}

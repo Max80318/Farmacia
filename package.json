@@ -1,0 +1,24 @@
+{
+  "name": "farmacia",
+  "version": "1.0.0",
+  "description": "sitio web que muestre los medicamentos y artículos que tiene a la venta.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Max80318/Farmacia.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Max80318/Farmacia/issues"
+  },
+  "homepage": "https://github.com/Max80318/Farmacia#readme",
+  "devDependencies": {
+    "sass": "^1.100.0"
+  }
+}
