@@ -116,17 +116,64 @@ function mostrarFormulario(producto) {
   `;
 
   document.querySelector('.modal-close').addEventListener('click', () => document.getElementById('modal').classList.remove('active'));
-  document.getElementById('form-compra').addEventListener('submit', (e) => {
+
+document.getElementById('form-compra').addEventListener('submit', (e) => {
     e.preventDefault();
     const nombre = document.getElementById('nombre').value.trim();
     const email = document.getElementById('email').value.trim();
     const telefono = document.getElementById('telefono').value.trim();
+    
     if (!nombre || !email || !telefono) {
       alert('Por favor complete todos los campos.');
       return;
     }
-    alert(`✅ ¡Compra realizada con éxito!\n\nProducto: ${producto.nombre}\nPrecio: Q${producto.precio.toFixed(2)}\nCliente: ${nombre}\nEmail: ${email}\nTel: ${telefono}`);
+    
+    // 1. Abre una ventana en blanco para imprimir
+    const ventanaImpresion = window.open('', '_blank', 'height=600,width=800');
+
+    // 2. Escribe el HTML del "ticket" en esa ventana nueva
+    ventanaImpresion.document.write(`
+      <html>
+        <head>
+          <title>Comprobante de Compra</title>
+          <style>
+            body { font-family: sans-serif; padding: 40px; line-height: 1.6; }
+            .container { max-width: 600px; margin: 0 auto; border: 1px solid #ccc; padding: 20px; }
+            h1 { text-align: center; color: #333; }
+            .detalle { background: #f9f9f9; padding: 15px; margin: 15px 0; border-radius: 5px; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <h1>Resumen de Pedido</h1>
+            <hr>
+            <div class="detalle">
+              <h3>Datos del Cliente</h3>
+              <p><strong>Nombre:</strong> ${nombre}</p>
+              <p><strong>Correo Electrónico:</strong> ${email}</p>
+              <p><strong>Teléfono:</strong> ${telefono}</p>
+            </div>
+            <div class="detalle">
+              <h3>Detalles del Producto</h3>
+              <p><strong>Producto:</strong> ${producto.nombre}</p>
+              <p><strong>Descripción:</strong> ${producto.descripcion}</p>
+              <p><strong>Precio:</strong> Q${producto.precio.toFixed(2)}</p>
+            </div>
+            <hr>
+            <h2 style="text-align: right;">Total Pagado: Q${producto.precio.toFixed(2)}</h2>
+          </div>
+        </body>
+      </html>
+    `);
+
+    ventanaImpresion.document.close(); 
+  
+    ventanaImpresion.focus();
+    ventanaImpresion.print();
+    ventanaImpresion.close();
+
     document.getElementById('modal').classList.remove('active');
+    alert('✅ ¡Compra procesada y ticket generado exitosamente!');
   });
 }
 
